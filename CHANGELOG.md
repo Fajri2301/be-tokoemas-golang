@@ -9,3 +9,4 @@
 - fajri : menambahkan komentar dokumentasi pada handler utama
 - fajri : optimasi pengambilan data portofolio menggunakan eager loading
 - fajri : perbaikan struktur folder REST API
+- fajri : update versi dependency modul go
