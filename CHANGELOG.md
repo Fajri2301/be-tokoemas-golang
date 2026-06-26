@@ -7,3 +7,4 @@
 - fajri : refactoring service FCM agar lebih modular
 - fajri : penyesuaian response JSON agar konsisten
 - fajri : menambahkan komentar dokumentasi pada handler utama
+- fajri : optimasi pengambilan data portofolio menggunakan eager loading
