@@ -23,6 +23,22 @@ func NewTransactionHandler(db *gorm.DB, notifSvc *services.NotificationService) 
 	return &TransactionHandler{db: db, notifSvc: notifSvc}
 }
 
+func (h *TransactionHandler) sendTransactionNotif(userID uint, title, body string) {
+	var u models.User
+	if err := h.db.First(&u, userID).Error; err == nil {
+		notif := models.Notification{
+			UserID: u.ID,
+			Title:  title,
+			Body:   body,
+			Type:   "transaction",
+		}
+		h.db.Create(&notif)
+		if u.FCMToken != "" {
+			h.notifSvc.SendPushNotification(u.FCMToken, title, body, "transaction")
+		}
+	}
+}
+
 type CheckoutRequest struct {
 	ProductID     uint    `json:"product_id" binding:"required"`
 	Price         float64 `json:"price" binding:"required,gt=0"`
@@ -96,6 +112,9 @@ func (h *TransactionHandler) CheckoutPhysicalGold(c *gin.Context) {
 			return err
 		}
 
+		// Send notification
+		h.sendTransactionNotif(user.ID, "Pesanan Emas Fisik Berhasil", "Pesanan Anda sedang diproses dan menunggu konfirmasi.")
+
 		c.JSON(http.StatusCreated, gin.H{
 			"success": true,
 			"message": "Checkout successful",
@@ -162,6 +181,8 @@ func (h *TransactionHandler) SellDigitalGold(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "Transaction failed: insufficient gold or database error"})
 		return
 	}
+
+	h.sendTransactionNotif(user.ID, "Penjualan Emas Digital Berhasil", "Saldo tunai Anda telah ditambahkan dari hasil penjualan.")
 
 	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Sell digital gold successful"})
 }
@@ -258,6 +279,8 @@ func (h *TransactionHandler) WithdrawCash(c *gin.Context) {
 		return
 	}
 
+	h.sendTransactionNotif(user.ID, "Penarikan Tunai Berhasil", "Dana telah berhasil ditransfer ke rekening bank Anda.")
+
 	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Withdraw successful"})
 }
 
@@ -338,6 +361,12 @@ func (h *TransactionHandler) BuyDigitalGold(c *gin.Context) {
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "Transaction failed: Insufficient cash or DB error"})
 		return
+	}
+
+	if req.PaymentMethod == "Saldo Tunai Aplikasi" {
+		h.sendTransactionNotif(user.ID, "Pembelian Emas Digital Berhasil", "Saldo emas Anda telah ditambahkan.")
+	} else {
+		h.sendTransactionNotif(user.ID, "Menunggu Pembayaran", "Silakan selesaikan pembayaran pembelian emas Anda.")
 	}
 
 	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Buy digital gold processed", "transaction_id": trxID, "total_price": totalPrice})
