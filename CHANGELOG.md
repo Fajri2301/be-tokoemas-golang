@@ -11,3 +11,4 @@
 - fajri : perbaikan struktur folder REST API
 - fajri : update versi dependency modul go
 - fajri : optimasi webhook verifikasi signature
+- fajri : memperkuat keamanan endpoint admin
