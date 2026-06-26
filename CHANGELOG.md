@@ -1,2 +1,3 @@
 - fajri : optimasi koneksi database GORM dan connection pooling
 - fajri : implementasi middleware untuk error handling global
+- fajri : menambahkan sistem logging untuk request dan response
