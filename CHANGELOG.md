@@ -4,3 +4,4 @@
 - fajri : perbaikan query pada endpoint transaksi digital
 - fajri : optimasi kalkulasi harga emas berdasarkan rate saat ini
 - fajri : menambahkan validasi input pada payload checkout
+- fajri : refactoring service FCM agar lebih modular
