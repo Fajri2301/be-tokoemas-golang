@@ -194,3 +194,20 @@ func (h *UserHandler) GetNotifications(c *gin.Context) {
 		"data":    notifications,
 	})
 }
+
+// MarkNotificationsAsRead marks all user's notifications as read
+func (h *UserHandler) MarkNotificationsAsRead(c *gin.Context) {
+	userVal, exists := c.Get("user")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Unauthorized"})
+		return
+	}
+	user := userVal.(models.User)
+
+	if err := h.db.Model(&models.Notification{}).Where("user_id = ?", user.ID).Update("is_read", true).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to mark notifications as read"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": "All notifications marked as read"})
+}

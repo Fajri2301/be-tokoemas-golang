@@ -46,6 +46,7 @@ func SetupRoutes(r *gin.Engine, db *gorm.DB, app *firebase.App) {
 			protected.POST("/user/kyc", userHandler.VerifyKYC)
 			protected.POST("/user/fcm-token", userHandler.UpdateFCMToken)
 			protected.GET("/user/notifications", userHandler.GetNotifications)
+			protected.POST("/user/notifications/read", userHandler.MarkNotificationsAsRead)
 
 			// Digital Gold
 			protected.GET("/gold/balance", trxHandler.GetBalance)
