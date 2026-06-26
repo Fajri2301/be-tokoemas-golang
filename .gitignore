@@ -1,0 +1,24 @@
+# Binary hasil build
+main
+tokoemas-api
+
+# Database SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Environment variables (jangan pernah commit)
+.env
+
+# Firebase credentials (sensitif — jangan commit)
+firebase_service_account.json
+tokoemasdigital-c3a7d-firebase-adminsdk-*.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
