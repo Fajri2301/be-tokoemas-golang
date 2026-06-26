@@ -13,3 +13,4 @@
 - fajri : optimasi webhook verifikasi signature
 - fajri : memperkuat keamanan endpoint admin
 - fajri : pembersihan kode yang tidak digunakan (dead code elimination)
+- fajri : penambahan fitur tracking history pada transaksi
