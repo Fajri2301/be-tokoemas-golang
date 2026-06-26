@@ -16,3 +16,4 @@
 - fajri : penambahan fitur tracking history pada transaksi
 - fajri : perbaikan tipe data pada model migrasi SQLite
 - fajri : penyesuaian env config parsing
+- fajri : perbaikan routing group untuk v1 API
