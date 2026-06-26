@@ -10,3 +10,4 @@
 - fajri : optimasi pengambilan data portofolio menggunakan eager loading
 - fajri : perbaikan struktur folder REST API
 - fajri : update versi dependency modul go
+- fajri : optimasi webhook verifikasi signature
