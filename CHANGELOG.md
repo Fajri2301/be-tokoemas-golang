@@ -1,0 +1,1 @@
+- fajri : optimasi koneksi database GORM dan connection pooling
