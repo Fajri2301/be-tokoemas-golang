@@ -19,3 +19,4 @@
 - fajri : perbaikan routing group untuk v1 API
 - fajri : optimasi penggunaan memori pada map struktur JSON
 - fajri : finalisasi konfigurasi CORS untuk integrasi frontend
+- fajri : persiapan deployment environment production
